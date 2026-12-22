@@ -796,6 +796,18 @@ namespace flexasio {
 			})),
 		configWatcher(flexASIO.configLoader, [this] { OnConfigChange(); }) {
 		if (callbacks->asioMessage) ProbeHostMessages(callbacks->asioMessage);
+
+		const auto output2Name = std::get_if<std::string>(&flexASIO.config.output2.device);
+		if (output2Name != nullptr && buffers.outputChannelCount > 0) {
+			try {
+				dualOutput = std::make_unique<DualOutput>(*output2Name, sampleRate, flexASIO.GetOutputChannelCount(),
+					flexASIO.outputSampleType->pa, static_cast<size_t>(bufferSizeInFrames));
+				Log() << "output2 opened";
+			}
+			catch (const std::exception& exception) {
+				Log() << "Unable to open output2: " << exception.what();
+			}
+		}
 	}
 
 	bool FlexASIO::PreparedState::IsChannelActive(bool isInput, long channel) const {
@@ -1057,6 +1069,7 @@ namespace flexasio {
 
 		if (IsLoggingEnabled()) Log() << "Transferring output buffers from buffer index #" << driverBufferIndex << " to PortAudio";
 		CopyToPortAudioBuffers(preparedState.bufferInfos, driverBufferIndex, output_samples, frameCount * outputSampleSizeInBytes);
+		if (preparedState.dualOutput && output_samples) preparedState.dualOutput->Push(reinterpret_cast<const void* const*>(output_samples), frameCount);
 
 		if (outputReadyState.has_value()) driverBufferIndex = (driverBufferIndex + 1) % 2;
 

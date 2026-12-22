@@ -18,6 +18,9 @@
 #include <mutex>
 #include <vector>
 
+#include <memory>
+#include "dual_output.h"
+
 namespace flexasio {
 
 	class ASIOException : public std::runtime_error {
@@ -79,6 +82,8 @@ namespace flexasio {
 		};
 
 		class PreparedState {
+			std::unique_ptr<DualOutput> dualOutput;
+
 		public:
 			PreparedState(FlexASIO& flexASIO, ASIOSampleRate sampleRate, ASIOBufferInfo* asioBufferInfos, long numChannels, long bufferSizeInFrames, ASIOCallbacks* callbacks);
 			PreparedState(const PreparedState&) = delete;

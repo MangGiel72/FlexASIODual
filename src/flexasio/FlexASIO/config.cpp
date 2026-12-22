@@ -13,7 +13,7 @@ namespace flexasio {
 
 	namespace {
 
-		constexpr auto configFileName = L"FlexASIO.toml";
+		constexpr auto configFileName = L"FlexASIODual.toml";
 
 		toml::Value LoadConfigToml(const std::filesystem::path& path) {
 			Log() << "Attempting to load configuration file: " << path;
@@ -116,6 +116,7 @@ namespace flexasio {
 			SetOption(table, "bufferSizeSamples", config.bufferSizeSamples, ValidateBufferSize);
 			ProcessTypedOption<toml::Table>(table, "input", [&](const toml::Table& table) { SetStream(table, config.input); });
 			ProcessTypedOption<toml::Table>(table, "output", [&](const toml::Table& table) { SetStream(table, config.output); });
+			ProcessTypedOption<toml::Table>(table, "output2", [&](const toml::Table& table) { SetStream(table, config.output2); });
 		}
 
 

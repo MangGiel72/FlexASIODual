@@ -63,13 +63,15 @@ namespace flexasio {
 		};
 		Stream input;
 		Stream output;
+		Stream output2;
 
 		bool operator==(const Config& other) const {
 			return
 				backend == other.backend &&
 				bufferSizeSamples == other.bufferSizeSamples &&
 				input == other.input &&
-				output == other.output;
+				output == other.output &&
+				output2 == other.output2;
 		}
 	};
 
