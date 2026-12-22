@@ -1,3 +1,30 @@
+# FlexASIODual
+
+Fork of [FlexASIO](https://github.com/dechamps/FlexASIO) that adds a **second WASAPI output**, e.g. to send your DAW audio to headphones and VB-Cable at the same time.
+
+## Install
+1. Download the zip from this repo's Releases page and extract it.
+2. Right-click `install.bat` and choose **Run as administrator**.
+3. Select **FlexASIODual** in your DAW.
+
+Requires 64-bit Windows. The second output in the example below needs VB-Cable.
+
+## Second output
+Edit `%USERPROFILE%\FlexASIODual.toml`:
+
+```toml
+backend = "Windows WASAPI"
+
+[output2]
+device = "CABLE Input (VB-Audio Virtual Cable)"
+```
+
+`[output2]` only supports `device` and always uses WASAPI shared stereo.
+
+---
+
+*Original FlexASIO README below.*
+
 # FlexASIO, the flexible universal ASIO driver
 *Brought to you by [Etienne Dechamps][] - [GitHub][]*
 
